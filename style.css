@@ -1,0 +1,305 @@
+
+/* =====================================
+   CONFIGURAÇÕES GERAIS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4f8;
+    color: #263445;
+    line-height: 1.5;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: auto;
+}
+
+
+/* =====================================
+   CABEÇALHO
+===================================== */
+
+.header {
+    background: #172d46;
+    color: white;
+    padding: 22px 0;
+}
+
+.header h1 {
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+.header h1 span {
+    color: #42b883;
+}
+
+.header p {
+    color: #c5d1df;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   ÁREAS PRINCIPAIS
+===================================== */
+
+main {
+    padding-top: 30px;
+    padding-bottom: 40px;
+}
+
+.card,
+.login-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.login-card {
+    max-width: 430px;
+    margin: 50px auto;
+}
+
+.card h2,
+.login-card h2 {
+    margin-bottom: 8px;
+    color: #172d46;
+}
+
+.description,
+.login-card p {
+    color: #718096;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   BOAS-VINDAS
+===================================== */
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    color: #172d46;
+}
+
+.welcome p {
+    color: #718096;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   FORMULÁRIOS
+===================================== */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce3eb;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+    background: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #42b883;
+    border-color: transparent;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 7px;
+}
+
+textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+
+/* =====================================
+   BOTÕES
+===================================== */
+
+button {
+    background: #172d46;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+button:hover {
+    background: #284866;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.button-secondary {
+    background: #e7edf3;
+    color: #172d46;
+    padding: 10px 15px;
+}
+
+.button-secondary:hover {
+    background: #d6e0e9;
+}
+
+
+/* =====================================
+   VALOR DO ABASTECIMENTO
+===================================== */
+
+.total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #edf8f2;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.total-box strong {
+    color: #16834f;
+    font-size: 20px;
+}
+
+
+/* =====================================
+   MENSAGENS
+===================================== */
+
+.message {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.message.success {
+    color: #16834f;
+}
+
+.message.error {
+    color: #c0392b;
+}
+
+
+/* =====================================
+   HISTÓRICO
+===================================== */
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.card h3 {
+    margin-top: 22px;
+    margin-bottom: 12px;
+    color: #172d46;
+}
+
+.history-item {
+    background: #f5f7fa;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.history-item strong {
+    color: #172d46;
+}
+
+.history-item p {
+    color: #66758a;
+    margin-top: 4px;
+}
+
+.empty-history {
+    color: #718096;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   RODAPÉ
+===================================== */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #718096;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .card,
+    .login-card {
+        padding: 18px;
+    }
+
+    .welcome {
+        align-items: flex-start;
+    }
+
+    .history-header {
+        align-items: center;
+    }
+
+}

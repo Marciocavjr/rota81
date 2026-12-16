@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rota81 - Controle de Quilometragem</title>
+
+    <!-- Arquivo de estilos -->
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Rota81</h1>
+        <p>Controle de quilometragem e abastecimento</p>
+    </header>
+
+    <main>
+
+        <!-- =====================================
+             ÁREA DE LOGIN
+        ====================================== -->
+
+        <section id="loginSection" class="container">
+
+            <h2>Acessar sistema</h2>
+
+            <form id="loginForm">
+
+                <label for="loginEmail">E-mail</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Digite seu e-mail"
+                    required
+                >
+
+                <label for="loginPassword">Senha</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Digite sua senha"
+                    required
+                >
+
+                <button type="submit">Entrar</button>
+
+            </form>
+
+            <p id="loginMessage" class="message"></p>
+
+        </section>
+
+
+        <!-- =====================================
+             ÁREA PRINCIPAL DO SISTEMA
+        ====================================== -->
+
+        <section id="appSection" class="container" hidden>
+
+            <div class="top-bar">
+
+                <div>
+                    <h2>Meu painel</h2>
+                    <p>Bem-vindo ao Rota81!</p>
+                </div>
+
+                <button type="button" id="logoutButton">
+                    Sair
+                </button>
+
+            </div>
+
+
+            <!-- =====================================
+                 REGISTRO DIÁRIO DE QUILOMETRAGEM
+            ====================================== -->
+
+            <section class="card">
+
+                <h2>Quilometragem diária</h2>
+
+                <p>
+                    Registre sua quilometragem pela manhã
+                    e atualize quando chegar em casa.
+                </p>
+
+                <label for="dailyDate">Data do registro</label>
+
+                <input
+                    type="date"
+                    id="dailyDate"
+                    required
+                >
+
+                <!-- REGISTRO DE SAÍDA -->
+
+                <div class="daily-input">
+
+                    <h3>Saída de casa</h3>
+
+                    <label for="kmExit">
+                        Quilometragem de saída
+                    </label>
+
+                    <input
+                        type="number"
+                        id="kmExit"
+                        min="0"
+                        step="0.1"
+                        placeholder="Ex: 44250"
+                    >
+
+                    <button
+                        type="button"
+                        id="saveExitButton"
+                    >
+                        Registrar saída
+                    </button>
+
+                </div>
+
+
+                <!-- REGISTRO DE CHEGADA -->
+
+                <div class="daily-input">
+
+                    <h3>Chegada em casa</h3>
+
+                    <label for="kmArrival">
+                        Quilometragem de chegada
+                    </label>
+
+                    <input
+                        type="number"
+                        id="kmArrival"
+                        min="0"
+                        step="0.1"
+                        placeholder="Ex: 44286"
+                    >
+
+                    <button
+                        type="button"
+                        id="saveArrivalButton"
+                    >
+                        Registrar chegada
+                    </button>
+
+                </div>
+
+                <p id="dailyMessage" class="message"></p>
+
+            </section>
+
+
+            <!-- =====================================
+                 REGISTRO DE ABASTECIMENTO
+            ====================================== -->
+
+            <section class="card">
+
+                <h2>Registrar abastecimento</h2>
+
+                <form id="fuelForm">
+
+                    <label for="fuelDate">
+                        Data do abastecimento
+                    </label>
+
+                    <input
+                        type="date"
+                        id="fuelDate"
+                        required
+                    >
+
+                    <label for="fuelKm">
+                        Quilometragem da moto
+                    </label>
+
+                    <input
+                        type="number"
+                        id="fuelKm"
+                        min="0"
+                        step="0.1"
+                        placeholder="Ex: 44320"
+                        required
+                    >
+
+                    <label for="fuelType">
+                        Tipo de combustível
+                    </label>
+
+                    <select id="fuelType" required>
+                        <option value="">Selecione</option>
+                        <option value="etanol">Etanol</option>
+                        <option value="gasolina">Gasolina</option>
+                    </select>
+
+                    <label for="fuelLiters">
+                        Quantidade abastecida (litros)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="fuelLiters"
+                        min="0.001"
+                        step="0.001"
+                        placeholder="Ex: 10.500"
+                        required
+                    >
+
+                    <label for="fuelPrice">
+                        Preço por litro (R$)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="fuelPrice"
+                        min="0.001"
+                        step="0.001"
+                        placeholder="Ex: 4.990"
+                        required
+                    >
+
+                    <label for="gasStation">
+                        Nome do posto (opcional)
+                    </label>
+
+                    <input
+                        type="text"
+                        id="gasStation"
+                        placeholder="Nome do posto"
+                    >
+
+                    <div class="checkbox-group">
+
+                        <input
+                            type="checkbox"
+                            id="fullTank"
+                        >
+
+                        <label for="fullTank">
+                            Completei o tanque
+                        </label>
+
+                    </div>
+
+                    <label for="fuelNotes">
+                        Observações
+                    </label>
+
+                    <textarea
+                        id="fuelNotes"
+                        rows="3"
+                        placeholder="Informações adicionais..."
+                    ></textarea>
+
+                    <button type="submit">
+                        Salvar abastecimento
+                    </button>
+
+                </form>
+
+                <p id="fuelMessage" class="message"></p>
+
+            </section>
+
+
+            <!-- =====================================
+                 HISTÓRICO DE QUILOMETRAGEM
+            ====================================== -->
+
+            <section class="card">
+
+                <h2>Histórico de quilometragem</h2>
+
+                <div id="dailyHistory">
+                    Carregando registros...
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 HISTÓRICO DE ABASTECIMENTOS
+            ====================================== -->
+
+            <section class="card">
+
+                <h2>Histórico de abastecimentos</h2>
+
+                <div id="fuelHistory">
+                    Carregando abastecimentos...
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- Biblioteca do Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- JavaScript do projeto -->
+    <script src="/app.js"></script>
+
+</body>
+</html>
