@@ -4,6 +4,76 @@
    Identidade visual Cyberpunk
 ===================================== */
 
+
+/* =====================================
+   CABEÇALHO ROTA81 — IMAGEM AKIRA
+===================================== */
+
+header {
+    width: 100%;
+    height: clamp(150px, 25vw, 300px);
+
+    background-image:
+        url("https://raw.githubusercontent.com/Marciocavjr/img/main/logo_cabecalho_rota81.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    background-color: #0C0D0F;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    border-bottom: 3px solid #D92B24;
+
+    padding: 20px;
+}
+
+/* Título sobre a imagem */
+
+header h1 {
+    color: #F2F3F5;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: bold;
+    letter-spacing: 4px;
+
+    text-shadow: 2px 2px 8px #000000;
+}
+
+/* Subtítulo */
+
+header p {
+    color: #F2F3F5;
+    font-size: clamp(12px, 2vw, 16px);
+
+    text-shadow: 2px 2px 6px #000000;
+}
+
+/* Ajustes para celulares */
+
+@media (max-width: 600px) {
+
+    header {
+        height: 150px;
+        padding: 12px;
+        background-position: center;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    header p {
+        font-size: 11px;
+    }
+
+}
+
 /* PALETA DE CORES */
 
 :root {

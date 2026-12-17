@@ -1,4 +1,3 @@
-
 /* =========================================
    ROTA81
    Controle de quilometragem e abastecimento
@@ -6,7 +5,7 @@
 
 
 /* =========================================
-   1. CONFIGURAÇÃO DO SUPABASE
+1. CONFIGURAÇÃO DO SUPABASE
 ========================================= */
 
 // Insira os dados do seu projeto Supabase.
@@ -23,7 +22,7 @@ const supabaseClient = window.supabase.createClient(
 
 
 /* =========================================
-   2. ELEMENTOS PRINCIPAIS
+2. ELEMENTOS PRINCIPAIS
 ========================================= */
 
 const loginSection = document.getElementById("loginSection");
@@ -32,9 +31,11 @@ const appSection = document.getElementById("appSection");
 const loginForm = document.getElementById("loginForm");
 const logoutButton = document.getElementById("logoutButton");
 
+let isAppLoaded = false;
+
 
 /* =========================================
-   3. FUNÇÕES AUXILIARES
+3. FUNÇÕES AUXILIARES
 ========================================= */
 
 // Retorna a data atual no formato YYYY-MM-DD.
@@ -94,7 +95,7 @@ function formatMoney(value) {
 
 
 /* =========================================
-   4. AUTENTICAÇÃO
+4. AUTENTICAÇÃO
 ========================================= */
 
 // Realiza o login do usuário.
@@ -164,19 +165,45 @@ async function updateApplication(session) {
 
         appSection.hidden = false;
 
-        // Define a data atual nos formulários.
+        const dailyDate = document.getElementById("dailyDate");
 
-        document.getElementById("dailyDate").value = getLocalDate();
+        const fuelDate = document.getElementById("fuelDate");
 
-        document.getElementById("fuelDate").value = getLocalDate();
+        // Define a data atual somente se o campo estiver vazio.
+        // Assim, a data escolhida pelo usuário é preservada.
 
-        // Carrega os dados do sistema.
+        if (!dailyDate.value) {
 
-        await loadDailyRecord();
+            dailyDate.value = getLocalDate();
 
-        await loadHistory();
+        }
+
+        if (!fuelDate.value) {
+
+            fuelDate.value = getLocalDate();
+
+        }
+
+        // Carrega os dados apenas uma vez por sessão, evitando
+        // resetar os campos quando o usuário voltar para a aba.
+
+        if (!isAppLoaded) {
+
+            isAppLoaded = true;
+
+            await loadDailyRecord();
+
+            await loadHistory();
+
+        }
 
     } else {
+
+        isAppLoaded = false;
+
+        document.getElementById("dailyDate").value = "";
+
+        document.getElementById("fuelDate").value = "";
 
         loginSection.hidden = false;
 
@@ -218,7 +245,7 @@ checkSession();
 
 
 /* =========================================
-   5. REGISTRO DIÁRIO INDEPENDENTE
+5. REGISTRO DIÁRIO INDEPENDENTE
 ========================================= */
 
 // Busca os dados da data selecionada.
@@ -334,6 +361,11 @@ async function saveDailyValue(column, inputId, buttonId) {
     };
 
 
+    console.log("Data selecionada para gravação:", date);
+
+    console.log("Dados enviados ao Supabase:", record);
+
+
     // O upsert faz duas coisas:
     // 1. Insere um registro se ele ainda não existir.
     // 2. Atualiza o registro se a data já existir.
@@ -420,7 +452,7 @@ document.getElementById("saveArrivalButton").addEventListener(
 
 
 /* =========================================
-   6. REGISTRO DE ABASTECIMENTO
+6. REGISTRO DE ABASTECIMENTO
 ========================================= */
 
 const fuelForm = document.getElementById("fuelForm");
@@ -501,6 +533,9 @@ fuelForm.addEventListener("submit", async function(event) {
     };
 
 
+    console.log("Abastecimento enviado ao Supabase:", fuelRecord);
+
+
     const fuelButton = fuelForm.querySelector("button[type='submit']");
 
     fuelButton.disabled = true;
@@ -541,11 +576,11 @@ fuelForm.addEventListener("submit", async function(event) {
     );
 
 
-    // Limpa os campos após salvar.
+    // Limpa os campos após salvar, mantendo a data selecionada.
 
     fuelForm.reset();
 
-    document.getElementById("fuelDate").value = getLocalDate();
+    document.getElementById("fuelDate").value = date;
 
 
     // Atualiza o histórico.
@@ -556,7 +591,7 @@ fuelForm.addEventListener("submit", async function(event) {
 
 
 /* =========================================
-   7. HISTÓRICO DE QUILOMETRAGEM
+7. HISTÓRICO DE QUILOMETRAGEM
 ========================================= */
 
 async function loadDailyHistory() {
@@ -634,7 +669,7 @@ async function loadDailyHistory() {
 
 
 /* =========================================
-   8. HISTÓRICO DE ABASTECIMENTOS
+8. HISTÓRICO DE ABASTECIMENTOS
 ========================================= */
 
 async function loadFuelHistory() {
@@ -727,7 +762,7 @@ async function loadFuelHistory() {
 
 
 /* =========================================
-   9. CARREGAMENTO GERAL DO HISTÓRICO
+9. CARREGAMENTO GERAL DO HISTÓRICO
 ========================================= */
 
 async function loadHistory() {
